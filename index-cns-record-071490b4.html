@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hth · 轻量导航介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif;
+            background: #f2f4f6;
+            color: #1f2a36;
+            line-height: 1.6;
+            padding: 1.5rem;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 0.75rem 1.8rem;
+            border-radius: 36px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e6eaef;
+            margin-bottom: 3rem;
+        }
+
+        .nav-brand {
+            font-weight: 550;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            color: #1a2633;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3e4b5a;
+            transition: color 0.15s;
+        }
+
+        .nav-links a:hover {
+            color: #0b1d2e;
+        }
+
+        /* hero 区 */
+        .hero {
+            text-align: center;
+            padding: 2.8rem 1rem 3.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 420;
+            letter-spacing: 1px;
+            color: #1a2533;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            max-width: 660px;
+            margin: 0 auto 1.6rem;
+            font-size: 1.1rem;
+            color: #3b4a5a;
+        }
+
+        .hero .inline-link {
+            background: #ffffff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 18px;
+            border: 1px solid #d3dbe3;
+            font-weight: 450;
+            transition: background 0.1s;
+        }
+
+        .hero .inline-link:hover {
+            background: #ecf0f4;
+        }
+
+        /* 核心介绍卡片 */
+        .intro-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.2rem 2.5rem;
+            border: 1px solid #dee4eb;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            margin-bottom: 3rem;
+        }
+
+        .intro-card h2 {
+            font-weight: 460;
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: #1b2838;
+        }
+
+        .intro-card p {
+            margin-bottom: 1rem;
+            color: #2e3d4d;
+        }
+
+        .intro-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 三个场景模块——卡片行 */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 2rem 1.6rem 1.8rem;
+            border: 1px solid #e0e6ed;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .scene-card:hover {
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        .scene-card h3 {
+            font-weight: 460;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #1a2c3e;
+            border-bottom: 2px solid #e6edf4;
+            padding-bottom: 0.6rem;
+        }
+
+        .scene-card p {
+            color: #304252;
+            font-size: 0.98rem;
+        }
+
+        .scene-card .scene-tag {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #596c7e;
+            background: #f0f4f9;
+            padding: 0.15rem 0.7rem;
+            border-radius: 30px;
+        }
+
+        /* 常见说明 (faq 摘要) */
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2.5rem;
+            border: 1px solid #dee4eb;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            margin-bottom: 2.2rem;
+        }
+
+        .faq-summary h2 {
+            font-weight: 450;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #1b2838;
+        }
+
+        .faq-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eaedf2;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 480;
+            color: #1b2c3e;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-a {
+            color: #3f5365;
+            font-size: 0.95rem;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            padding: 2rem 0 0.5rem;
+            color: #687a8b;
+            font-size: 0.9rem;
+            border-top: 1px solid #dde3ea;
+            margin-top: 1rem;
+        }
+
+        .footer-note a {
+            color: #1f3548;
+            text-decoration: none;
+            border-bottom: 1px dotted #b5c4d2;
+        }
+
+        .footer-note a:hover {
+            border-bottom: 1px solid #1f3548;
+        }
+
+        /* 响应式 */
+        @media (max-width: 850px) {
+            .scenes-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .top-nav {
+                flex-direction: column;
+                gap: 0.6rem;
+                padding: 1rem;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .scenes-grid {
+                grid-template-columns: 1fr;
+            }
+            .intro-card, .faq-summary {
+                padding: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <span class="nav-brand">index-cns-hth</span>
+        <ul class="nav-links">
+            <li><a href="#">再次访问</a></li>
+            <li><a href="#">收藏夹</a></li>
+            <li><a href="#">持续关注</a></li>
+            <li><a href="#">场景</a></li>
+        </ul>
+    </nav>
+
+    <!-- hero -->
+    <section class="hero">
+        <h1>轻量导航 · 知识型索引</h1>
+        <p>
+            对于经常需要查阅资料或保存参考页面的使用者，<a href="https://index-cns-hth.com" class="inline-link">hth</a> 
+            提供了一种简洁而稳定的信息锚点。无需反复搜索，将需要再次访问的地址集中在一处，减少记忆负担。
+        </p>
+    </section>
+
+    <!-- 核心介绍 -->
+    <div class="intro-card">
+        <h2>从再次访问到持续关注</h2>
+        <p>
+            当你浏览到一个有价值的网页，常常会想着“下次再来看看”——但书签越积越多，真正回看的时候却很少。 
+            <a href="https://index-cns-hth.com">hth</a> 的思路是轻量级的：它不追求大而全的目录，而是帮助你快速定位你最常需要重新打开的页面。无论是研究资料、产品文档还是个人笔记，都可以通过一个稳定的索引页面来维护。
+        </p>
+        <p>
+            收藏的本质是“记住位置”，而持续关注则需要更清晰的分类。将常用入口、备查链接、周期性阅读的内容分开，能够提升再次访问的效率。<a href="https://index-cns-hth.com">hth</a> 以卡片和分区的方式呈现，让浏览体验更直观。
+        </p>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid">
+        <div class="scene-card">
+            <h3>定期查阅</h3>
+            <p>适用于每周或每月需要回看的数据看板、行业报告、项目状态页。将高频链接集中在一个卡片区域，减少从收藏夹层层翻找的步骤。</p>
+            <span class="scene-tag">周期 · 复用</span>
+        </div>
+        <div class="scene-card">
+            <h3>知识积累</h3>
+            <p>在阅读长文、教程、技术文档时，将其入口保留至索引。下次想继续阅读或引用时，直接通过 <a href="https://index-cns-hth.com">hth</a> 返回，不丢失进度。</p>
+            <span class="scene-tag">学习 · 归档</span>
+        </div>
+        <div class="scene-card">
+            <h3>协作参考</h3>
+            <p>团队内部常需要统一访问某些规范、设计稿或共享文档。一个稳定的索引页可以减少“链接失效”、“版本不同”的沟通成本。</p>
+            <span class="scene-tag">共享 · 稳定</span>
+        </div>
+    </div>
+
+    <!-- 常见说明（FAQ 摘要） -->
+    <div class="faq-summary">
+        <h2>常见说明</h2>
+        <div class="faq-item">
+            <div class="faq-q">· 索引页面会频繁变化吗？</div>
+            <div class="faq-a">页面结构保持稳定，内容更新以卡片模块为主，不会影响已收藏的入口。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">· 如何将链接添加到我的收藏？</div>
+            <div class="faq-a">直接使用浏览器书签功能收藏 <a href="https://index-cns-hth.com">hth</a> 即可，也可以将常用链接记录在本地。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">· 移动设备上浏览体验如何？</div>
+            <div class="faq-a">页面采用响应式布局，在手机和平板上会自动调整为单列或双列卡片，阅读不受影响。</div>
+        </div>
+    </div>
+
+    <!-- 页脚自然嵌入链接 -->
+    <div class="footer-note">
+        <span>保持轻量，保持索引。再次访问，从 <a href="https://index-cns-hth.com">hth</a> 开始。</span>
+    </div>
+</div>
+</body>
+</html>

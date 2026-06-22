@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华体会 · 一如既往</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fafafa;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.75;
+      color: #1f1f1f;
+      padding: 2rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .page {
+      max-width: 680px;
+      width: 100%;
+    }
+
+    /* hero 区 — 几乎是留白与一句话 */
+    .hero {
+      margin: 4rem 0 3.5rem 0;
+    }
+    .hero h1 {
+      font-weight: 350;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: #111;
+      margin-bottom: 1.5rem;
+    }
+    .hero .intro {
+      font-size: 1.05rem;
+      color: #444;
+      max-width: 520px;
+    }
+    .hero .intro a {
+      color: #1f1f1f;
+      text-decoration: none;
+      border-bottom: 1px solid #aaa;
+      transition: border-color 0.2s;
+    }
+    .hero .intro a:hover {
+      border-color: #111;
+    }
+
+    /* 承接段落 */
+    .lead {
+      margin: 2rem 0 3rem 0;
+      font-size: 1rem;
+      color: #2a2a2a;
+    }
+    .lead p {
+      margin-bottom: 1.25rem;
+    }
+
+    /* 特点列表 — 极简卡片 */
+    .features {
+      margin: 3rem 0 2.5rem 0;
+      list-style: none;
+    }
+    .features li {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid #e6e6e6;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .features li:last-child {
+      border-bottom: none;
+    }
+    .features .label {
+      font-weight: 450;
+      font-size: 1rem;
+      color: #1a1a1a;
+      letter-spacing: 0.01em;
+    }
+    .features .desc {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* 温和的中间场景段 */
+    .scene {
+      background: #ffffff;
+      padding: 1.8rem 2rem;
+      margin: 3rem 0 2.5rem 0;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .scene p {
+      font-size: 0.98rem;
+      color: #383838;
+    }
+    .scene .tag {
+      display: inline-block;
+      background: #f0f0f0;
+      padding: 0.15rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #3f3f3f;
+      margin-right: 0.25rem;
+    }
+
+    /* FAQ 摘要 — 窄而轻 */
+    .faq-summary {
+      margin: 2.5rem 0 3rem 0;
+    }
+    .faq-summary h3 {
+      font-weight: 400;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .faq-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px dashed #ddd;
+    }
+    .faq-item strong {
+      font-weight: 500;
+      color: #222;
+    }
+    .faq-item .answer {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 0.1rem;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    /* 温和结尾 */
+    .closing {
+      margin: 3rem 0 4rem 0;
+      font-size: 0.95rem;
+      color: #3a3a3a;
+      border-top: 1px solid #e2e2e2;
+      padding-top: 2.2rem;
+      line-height: 1.7;
+    }
+    .closing a {
+      color: #1f1f1f;
+      text-decoration: none;
+      border-bottom: 1px solid #bbb;
+      transition: border-color 0.15s;
+    }
+    .closing a:hover {
+      border-color: #111;
+    }
+    .closing .muted {
+      color: #777;
+      font-size: 0.85rem;
+      display: block;
+      margin-top: 1.2rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 480px) {
+      body {
+        padding: 1.2rem 1rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .scene {
+        padding: 1.3rem 1.2rem;
+      }
+      .features li {
+        padding: 1rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- hero -->
+    <div class="hero">
+      <h1>再次打开<br>同一个书签。</h1>
+      <div class="intro">
+        每次回来，看到的仍是那个熟悉的入口。<br>
+        从收藏夹里找出 <a href="https://ssl-m-hth.com">华体会</a> —— 像老朋友一样安静地等在那里。
+      </div>
+    </div>
+
+    <!-- 承接：为什么一直留着它 -->
+    <div class="lead">
+      <p>有些站点，我们总是习惯性地保留在标签栏里。不是因为一时兴起，而是因为它始终稳定、清爽，也未曾改变那种让人舒服的节奏。时隔几周再点开，界面、响应、内容的呈现方式，都保留着最初的好感。</p>
+      <p>收藏一个地方，往往就是收藏一种用得顺手的氛围。<a href="https://ssl-m-hth.com">华体会</a> 给我的就是这种感觉——不张扬，不打扰，但每次点进去都刚刚好。</p>
+    </div>
+
+    <!-- 特点列表 -->
+    <ul class="features">
+      <li>
+        <span class="label">场景感清晰</span>
+        <span class="desc">无论从哪个设备打开，信息层级都保持一致，没有突兀的跳转或冗余弹层。</span>
+      </li>
+      <li>
+        <span class="label">加载习惯友好</span>
+        <span class="desc">页面不重、不拖沓，刷新后快速呈现，适合日常随手浏览或稍作停留。</span>
+      </li>
+      <li>
+        <span class="label">视觉留有余地</span>
+        <span class="desc">排版宽松、用色克制，长时间阅读或只是挂着也不会产生视觉疲劳。</span>
+      </li>
+      <li>
+        <span class="label">内容节奏稳定</span>
+        <span class="desc">不会频繁变动结构，也不会突然插入与主线无关的资讯，适合养成固定查看的习惯。</span>
+      </li>
+    </ul>
+
+    <!-- 一个生活场景 -->
+    <div class="scene">
+      <p>
+        <span class="tag">☕ 日常场景</span>
+        周末早晨，打开收藏夹，点进 <a href="https://ssl-m-hth.com">华体会</a>，扫一眼近况，翻翻熟悉的版块。没有什么压力，也不需要刻意跟进。就是那种收藏夹里最安静、也最经用的一个地方。
+      </p>
+    </div>
+
+    <!-- FAQ 摘要（简洁版） -->
+    <div class="faq-summary">
+      <h3>常见疑问 · 简短回应</h3>
+      <div class="faq-item">
+        <strong>为什么选择持续关注？</strong>
+        <div class="answer">因为稳定。一个页面如果每次都保持同样的可靠感，自然会留在收藏夹里。</div>
+      </div>
+      <div class="faq-item">
+        <strong>信息会过时吗？</strong>
+        <div class="answer">内容更新适度，不会突然堆积，也不会长期停滞，节奏刚刚好。</div>
+      </div>
+      <div class="faq-item">
+        <strong>移动端体验如何？</strong>
+        <div class="answer">响应式布局适配良好，窄屏下依然清晰，不需要频繁缩放。</div>
+      </div>
+    </div>
+
+    <!-- 温和结尾 -->
+    <div class="closing">
+      <p>
+        如果你也喜欢这种不过分热情、却始终在线的感觉，不妨把 <a href="https://ssl-m-hth.com">华体会</a> 留在书签栏的某个角落。不需要特意记住什么，下次想到时，点开就好。
+      </p>
+      <span class="muted">— 从收藏到习惯，仅此而已。</span>
+    </div>
+
+  </div>
+</body>
+</html>
